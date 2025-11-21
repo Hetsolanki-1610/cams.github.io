@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Camera Product — Flipkart-style</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Small custom styles */
+    .thumb { cursor:pointer }
+    .thumb.active { outline: 3px solid #0ea5e9; transform: translateY(-4px); }
+    .product-main { min-height: 380px; display:flex; align-items:center; justify-content:center; }
+    .product-main img, .product-main video { max-height: 520px; width:100%; object-fit:contain; border-radius:.5rem; }
+    .scanner { position:absolute; left:0; right:0; height:6px; background:linear-gradient(90deg, rgba(255,204,0,0) 0%, rgba(255,204,0,0.95) 50%, rgba(255,204,0,0) 100%); border-radius:4px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); animation: scanY 2.2s linear infinite; }
+    @keyframes scanY { 0%{transform:translateY(-110%);} 50%{transform:translateY(110%);} 100%{transform:translateY(-110%);} }
+    .modal-backdrop { transition: opacity .18s ease; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- NAV -->
+  <header class="w-full border-b bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="text-2xl font-bold text-sky-600">CameraStore</div>
+        <div class="text-sm text-gray-500">— pro & home CCTV</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="cartBtn" class="text-sm bg-sky-600 text-white px-3 py-2 rounded">Cart</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT AREA -->
+  <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+    <!-- LEFT: gallery + thumbnails -->
+    <section>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div id="mainDisplay" class="product-main relative">
+          <!-- Image shown by default -->
+          <img id="mainImg" src="https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/4/m/q/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whgyxvmucvv.jpeg?q=70&crop=false" alt="Camera main" class="rounded-lg" />
+          <!-- Video element (hidden by default) -->
+          <video id="mainVideo" class="hidden rounded-lg" controls playsinline></video>
+        </div>
+
+        <!-- thumbnails -->
+        <div class="mt-4 flex items-center gap-3 overflow-x-auto">
+          <!-- Thumbnail image (uploaded file) -->
+          <button class="thumb w-20 h-20 rounded-lg overflow-hidden shadow-sm" data-type="image" data-src="https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/j/v/a/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whgk6uxd7wz.jpeg?q=70&crop=false" aria-label="thumb1">
+            <img src="https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/j/v/a/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whgk6uxd7wz.jpeg?q=70&crop=false" alt="thumb1" class="w-full h-full object-cover"/>
+          </button>
+
+          <!-- external sample images -->
+          <button class="thumb w-20 h-20 rounded-lg overflow-hidden shadow-sm" data-type="image" data-src="https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/3/s/e/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whgqsednqyf.jpeg?q=70&crop=false" aria-label="thumb2">
+            <img src="https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/3/s/e/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whgqsednqyf.jpeg?q=70&crop=false" alt="thumb2" class="w-full h-full object-cover"/>
+          </button>
+
+          <button class="thumb w-20 h-20 rounded-lg overflow-hidden shadow-sm" data-type="image" data-src="https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/z/t/6/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whg2wce2x3g.jpeg?q=70&crop=false" aria-label="thumb3">
+            <img src="https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/z/t/6/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whg2wce2x3g.jpeg?q=70&crop=false" alt="thumb3" class="w-full h-full object-cover"/>
+          </button>
+
+          <!-- Thumbnail video (local or remote). Replace with your local video path if available -->
+          <button class="thumb w-20 h-20 rounded-lg overflow-hidden shadow-sm" data-type="video" data-src="BREAKING_NEWS!_Car_theft_prevented_by_Qubo_Smart_Security_Cameras(480p).mp4" aria-label="thumbVideo">
+            <video class="w-full h-full object-cover" muted loop playsinline>
+              <source src="BREAKING_NEWS!_Car_theft_prevented_by_Qubo_Smart_Security_Cameras(480p).mp4" type="video/mp4">
+            </video>
+          </button>
+
+          <!-- another video (example) -->
+          <!-- <button class="thumb w-20 h-20 rounded-lg overflow-hidden shadow-sm" data-type="video" data-src="Colour_Plus_IP_Dome_Camera_#cctvcameras_#securitycamera_#surveillancesolutions_#surveillancecamera(480p).mp4" aria-label="thumbVideo2">
+            <video class="w-full h-full object-cover" muted loop playsinline>
+              <source src="Colour_Plus_IP_Dome_Camera_#cctvcameras_#securitycamera_#surveillancesolutions_#surveillancecamera(480p).mp4" type="video/mp4">
+            </video>
+          </button> -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: product details -->
+    <section>
+      <div class="bg-white rounded-xl shadow p-6 space-y-4">
+        <h1 class="text-2xl font-bold">ProGuard 360 — Night Vision CCTV Camera</h1>
+        <div class="flex items-center gap-3">
+          <div class="bg-emerald-600 text-white px-2 py-1 rounded text-sm font-semibold">4.7 ★</div>
+          <div class="text-sm text-gray-500">(1,042 ratings)</div>
+        </div>
+
+        <div class="flex items-baseline gap-4">
+          <div class="text-3xl font-bold">₹3,499</div>
+          <div class="text-gray-400 line-through">₹5,999</div>
+          <div class="text-green-600 font-semibold">41% off</div>
+        </div>
+
+        <p class="text-gray-700">4K UHD recording • Night vision • Two-way audio • IP66 weatherproof • Wide 110° FOV • Mobile app support</p>
+
+        <ul class="text-sm text-gray-600 space-y-1">
+          <li>• 4K Ultra HD</li>
+          <li>• Night Vision up to 30m</li>
+          <li>• Motion alerts & cloud recording</li>
+          <li>• Free mounting kit included</li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <button onclick="openOrderForm()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-5 py-2 rounded font-semibold">Buy Now</button>
+          <button onclick="openPayment()" class="border px-5 py-2 rounded">Pay via UPI</button>
+        </div>
+
+        <div class="text-sm text-gray-500">
+          <div class="font-semibold">Delivery</div>
+          <div>Free delivery • Cash on delivery available</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ORDER FORM MODAL -->
+  <div id="orderModal" class="fixed inset-0 hidden items-center justify-center z-50 modal-backdrop">
+    <div class="absolute inset-0 bg-black/40" onclick="closeOrderForm()"></div>
+    <div class="relative bg-white rounded-2xl shadow-xl w-[94%] max-w-lg p-6 z-60">
+      <button class="absolute right-4 top-4 text-gray-500" onclick="closeOrderForm()">✕</button>
+      <h3 class="text-xl font-bold mb-3">Place Order</h3>
+
+      <div class="space-y-3">
+        <input id="oName" type="text" placeholder="Full name" class="w-full border rounded p-2" />
+        <input id="oPhone" type="tel" placeholder="Phone" class="w-full border rounded p-2" />
+        <textarea id="oAddress" rows="3" placeholder="Address" class="w-full border rounded p-2"></textarea>
+
+        <div class="flex gap-2">
+          <label class="flex items-center gap-2"><input id="oQty" type="number" min="1" value="1" class="border rounded p-2 w-20" /> Qty</label>
+          <div class="flex-1"></div>
+        </div>
+
+        <div class="flex justify-between items-center pt-2">
+          <button onclick="closeOrderForm()" class="px-4 py-2 rounded border">Cancel</button>
+          <div class="flex gap-2">
+            <button onclick="submitWhatsAppOrder()" class="px-4 py-2 bg-green-600 text-white rounded">Send via WhatsApp</button>
+            <button onclick="openPaymentFromOrder()" class="px-4 py-2 bg-sky-600 text-white rounded">Pay via UPI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI PAYMENT MODAL -->
+  <div id="upiModal" class="fixed inset-0 hidden items-center justify-center z-60">
+    <div class="absolute inset-0 bg-black/40" onclick="closePayment()"></div>
+    <div class="relative bg-white rounded-2xl shadow-xl w-[94%] max-w-md p-6 z-70">
+      <button class="absolute right-4 top-4 text-gray-500" onclick="closePayment()">✕</button>
+      <h3 class="text-lg font-bold mb-3">Pay via UPI</h3>
+      <p class="text-sm text-gray-600 mb-3">Scan QR with PhonePe / Google Pay / Paytm or open UPI link.</p>
+
+      <div class="flex flex-col items-center gap-3">
+        <img id="upiQR" src="" alt="QR" class="w-56 h-56 object-contain rounded" />
+        <div class="flex items-center justify-between bg-gray-100 p-3 rounded w-full">
+          <div id="upiText" class="text-sm font-medium">merchant@upi</div>
+          <button onclick="copyUPI()" class="text-sm text-blue-600">Copy</button>
+        </div>
+        <div class="flex gap-2 w-full">
+          <button onclick="paidConfirm()" class="flex-1 bg-black text-white py-2 rounded">I have paid</button>
+          <button onclick="closePayment()" class="flex-1 border py-2 rounded">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-8 hidden bg-black text-white px-4 py-2 rounded"></div>
+
+<script>
+/* -------------------------
+  Config - update as needed
+------------------------- */
+const WHATSAPP_NUMBER = "919876543210"; // without +, e.g. 919876543210
+const UPI_ID = "merchant@upi";          // your UPI id
+const PRODUCT_TITLE = "ProGuard 360 — Night Vision CCTV Camera";
+const PRODUCT_PRICE = 3499;
+
+/* -------------------------
+  Gallery logic
+------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  // attach thumbnail click handlers
+  document.querySelectorAll('.thumb').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // clear active class
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      const type = btn.dataset.type;
+      const src = btn.dataset.src;
+      setMedia(type, src);
+    });
+
+    // optional: if thumbs contain <video>, play muted loop as preview
+    const vid = btn.querySelector('video');
+    if (vid) { vid.play().catch(()=>{}); }
+  });
+
+  // set first thumbnail active
+  const first = document.querySelector('.thumb');
+  if (first) { first.classList.add('active'); }
+});
+
+// set media into main display - type: 'image'|'video'
+function setMedia(type, src) {
+  const mainImg = document.getElementById('mainImg');
+  const mainVideo = document.getElementById('mainVideo');
+
+  if (type === 'video') {
+    // hide image
+    mainImg.classList.add('hidden');
+
+    // configure video
+    mainVideo.innerHTML = ''; // clear previous sources
+    const source = document.createElement('source');
+    source.src = src;
+    source.type = 'video/mp4';
+    mainVideo.appendChild(source);
+    mainVideo.load();
+
+    // show video
+    mainVideo.classList.remove('hidden');
+    // try autoplay
+    mainVideo.play().catch(()=>{ /* autoplay blocked, user must click */ });
+  } else {
+    // hide video and stop it
+    if (!mainVideo.classList.contains('hidden')) {
+      try { mainVideo.pause(); mainVideo.currentTime = 0; } catch(e){}
+    }
+    mainVideo.classList.add('hidden');
+    // show image
+    mainImg.src = src;
+    mainImg.classList.remove('hidden');
+  }
+}
+
+/* -------------------------
+  Order / WhatsApp / UPI
+------------------------- */
+function openOrderForm() {
+  document.getElementById('orderModal').style.display = 'flex';
+  document.getElementById('orderModal').classList.add('items-center','justify-center');
+}
+function closeOrderForm() {
+  document.getElementById('orderModal').style.display = 'none';
+}
+
+function submitWhatsAppOrder(){
+  const name = document.getElementById('oName').value.trim();
+  const phone = document.getElementById('oPhone').value.trim();
+  const address = document.getElementById('oAddress').value.trim();
+  const qty = parseInt(document.getElementById('oQty').value || '1', 10);
+
+  if (!name || !phone || !address || qty < 1) {
+    alert('Please fill all fields and correct quantity.');
+    return;
+  }
+
+  const itemsText = `${PRODUCT_TITLE} x${qty} — ₹${PRODUCT_PRICE * qty}`;
+  const message = `*New Order*%0AProduct: ${encodeURIComponent(itemsText)}%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}`;
+  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+  // open whatsapp
+  window.open(waUrl, '_blank');
+
+  // close form and show UPI modal optionally
+  closeOrderForm();
+  showToast('WhatsApp opened — order message prepared');
+}
+
+// Payment modal
+function openPayment() {
+  // generate UPI uri and QR using Google Chart API
+  const total = PRODUCT_PRICE; // single item price display - you might want qty support
+  const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('CameraStore')}&am=${encodeURIComponent(total)}&tn=${encodeURIComponent(PRODUCT_TITLE)}`;
+  const qrUrl = `https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=${encodeURIComponent(upiUri)}`;
+
+  document.getElementById('upiQR').src = qrUrl;
+  document.getElementById('upiText').innerText = UPI_ID;
+
+  document.getElementById('upiModal').style.display = 'flex';
+  document.getElementById('upiModal').classList.add('items-center','justify-center');
+}
+function closePayment() {
+  document.getElementById('upiModal').style.display = 'none';
+}
+function openPaymentFromOrder() {
+  closeOrderForm();
+  openPayment();
+}
+
+function copyUPI() {
+  navigator.clipboard.writeText(UPI_ID).then(()=> showToast('UPI copied ✅')).catch(()=> alert('Copy failed, copy manually: ' + UPI_ID));
+}
+function paidConfirm(){
+  closePayment();
+  showToast('Payment noted. We will confirm the order soon.');
+}
+
+/* -------------------------
+  Utility: toast
+------------------------- */
+function showToast(msg, ms = 2000) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), ms);
+}
+</script>
+</body>
+</html>

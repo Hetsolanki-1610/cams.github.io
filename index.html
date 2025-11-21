@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Market — Exact Template Replica (Responsive)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{background:#f5f7fb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    .container{max-width:1200px;margin-left:auto;margin-right:auto}
+    .product-card{transition:transform .18s ease, box-shadow .18s ease}
+    .product-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+  </style>
+</head>
+<body class="text-gray-800">
+  <div class="container px-4">
+
+    <!-- TOP BLUE BAR -->
+    <div class="bg-sky-600 text-white rounded-b-lg">
+      <div class="flex items-center justify-between px-4 py-3">
+        <div class="flex items-center gap-4">
+          <div class="text-2xl font-bold">CAMSHOP</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:block w-96">
+            <div class="flex bg-white text-black rounded overflow-hidden">
+              <input id="topSearch" placeholder="Search for products, brands and more" class="p-2 flex-1 outline-none text-black" />
+              <button id="searchTopBtn" class="bg-sky-700 text-white px-3">Search</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="cartTop" class="relative">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 6h14"/></svg>
+              <span id="cartCount" class="absolute -top-2 -right-2 bg-rose-500 text-white text-xs rounded-full px-1">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- small nav under top -->
+      <div class="px-4 py-2 border-t border-sky-700/30">
+        <div class="flex items-center gap-4 text-sm overflow-x-auto">
+          <!-- <a href="#" class="text-white/90">Top Offers</a>
+          <a href="#" class="text-white/90">Mobiles</a>
+          <a href="#" class="text-white/90">Appliances</a>
+          <a href="#" class="text-white/90">Furniture</a>
+          <a href="#" class="text-white/90">Toys</a> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO + CTA -->
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2">
+        <div class="relative rounded-lg overflow-hidden">
+          <img src="https://ivstechsecure.com/wp-content/uploads/2024/04/b1-up.png" alt="hero" class="w-full h-64 object-cover" />
+          <div class="absolute left-6 top-6 text-white">
+            <h1 class="text-3xl font-bold">30% discount</h1>
+            <p class="mt-2 max-w-lg">Huge offers across categories. Limited time only.</p>
+            <a href="#products" class="inline-block mt-4 bg-white text-sky-600 px-4 py-2 rounded">Shop Now</a>
+          </div>
+        </div>
+
+        <!-- icon features row -->
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white rounded-lg p-4 flex items-center gap-3">
+            <div class="text-2xl">🚚</div>
+            <div>
+              <div class="font-semibold text-sm">Free Delivery</div>
+              <div class="text-xs text-gray-500">On orders above ₹499</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg p-4 flex items-center gap-3">
+            <div class="text-2xl">🔒</div>
+            <div>
+              <div class="font-semibold text-sm">Secure Payment</div>
+              <div class="text-xs text-gray-500">Multiple options</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg p-4 flex items-center gap-3">
+            <div class="text-2xl">⭐</div>
+            <div>
+              <div class="font-semibold text-sm">Quality Products</div>
+              <div class="text-xs text-gray-500">Top-rated</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg p-4 flex items-center gap-3">
+            <div class="text-2xl">📞</div>
+            <div>
+              <div class="font-semibold text-sm">Customer Support</div>
+              <div class="text-xs text-gray-500">24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- right sidebar: small promos -->
+      <aside class="space-y-4">
+  <!-- Image 1 -->
+  <div class="bg-white p-0 rounded-lg overflow-hidden shadow-sm">
+    <img src="https://thumbs.dreamstime.com/b/home-security-camera-video-surveillance-systems-infographics-vector-illustration-171851476.jpg" alt="Promo 1" class="w-full h-40 object-cover">
+  </div>
+
+  <!-- Image 2 -->
+  <div class="bg-white p-0 rounded-lg overflow-hidden shadow-sm">
+    <img src="https://datavox.in/wp-content/uploads/Dahua-CCTV-kerala.jpg" alt="Promo 2" class="w-full h-40 object-cover">
+  </div>
+</aside>
+
+    </div>
+
+    <!-- PRODUCT AREA - multiple rows like template -->
+    <section id="products" class="mt-8">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold">Featured Products</h2>
+        <div class="text-sm text-gray-500">Showing best deals</div>
+      </div>
+
+      <!-- grid rows -->
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="prodGrid">
+        <!-- product cards injected by JS -->
+      </div>
+
+      <!-- load more / other sections to mimic template -->
+     
+
+     
+    </section>
+
+    <!-- PROMO BANNER WIDE -->
+    <div class="mt-10 bg-gradient-to-r from-sky-600 to-sky-400 text-white rounded-lg p-6 flex items-center justify-between">
+      <div>
+        <h3 class="text-xl font-bold">Shop for Home & Kitchen</h3>
+        <p class="mt-1 text-sm">Top deals on furniture, decor & appliances.</p>
+      </div>
+      <a href="#" class="bg-white text-sky-600 px-4 py-2 rounded">Explore</a>
+    </div>
+
+
+    <section class="max-w-7xl mx-auto px-6 py-8" id="video">
+  <h3 class="text-2xl font-bold mb-4">Lookbook</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="rounded-xl overflow-hidden shadow-lg">
+      <video muted playsinline loop autoplay preload class="w-full">
+        <source   src="Cctv_Camera_Video_ad____Animation_Advertisement_Video(480p).mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="rounded-xl overflow-hidden shadow-lg">
+      <video  muted playsinline loop autoplay preload class="w-full">
+        <source  src="Network_Cameras_with_ColorVu_and_Live_Guard(480p).mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="mt-12 bg-white rounded-lg p-6 text-sm text-gray-600">
+      <div class="grid md:grid-cols-4 gap-6">
+        <div>
+          <h5 class="font-semibold">Company</h5>
+          <ul class="mt-2 space-y-1">
+            <li>About</li>
+            <li>Careers</li>
+            <li>Blog</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold">Support</h5>
+          <ul class="mt-2 space-y-1">
+            <li>Help Center</li>
+            <li>Returns</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold">Important</h5>
+          <ul class="mt-2 space-y-1">
+            <li>Privacy</li>
+            <li>Terms</li>
+            <li>Sitemap</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold">Newsletter</h5>
+          <div class="mt-2 flex gap-2">
+            <input placeholder="Your email" class="p-2 border rounded flex-1" />
+            <button class="bg-sky-600 text-white px-3 rounded">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 text-gray-500">© 2025 Market — All rights reserved</div>
+    </footer>
+
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="closeCart()"></div>
+    <div class="absolute right-0 top-0 h-full w-full md:w-96 bg-white p-4 overflow-auto">
+      <h4 class="font-semibold mb-3">Your Cart</h4>
+      <div id="cartList" class="space-y-3"></div>
+      <div class="mt-4 flex items-center justify-between font-semibold">Total <span id="cartTotal">₹0</span></div>
+      <div class="mt-4"><button onclick="checkout()" class="w-full bg-sky-600 text-white py-2 rounded">Checkout</button></div>
+      <button class="mt-3 text-sm text-gray-500" onclick="closeCart()">Close</button>
+    </div>
+  </div>
+
+<script>
+  // Use exact product lists to mimic template rows
+  const FEATURED = [
+    {id:1,title:'Flipco DUMMY_BULLET Security Camera ',price:366,img:'https://rukminim2.flixcart.com/image/832/832/kxgfzbk0/home-security-camera/4/m/q/0-security-cctv-false-outdoor-camera-fake-dummy-security-original-imag9whgyxvmucvv.jpeg?q=70&crop=false'},
+    {id:2,title:'Grousale 5+5MP HD Bulb PTZ Indoor CCTV Wireless',price:2999,img:'https://rukminim2.flixcart.com/image/832/832/xif0q/home-security-camera/i/a/o/1-msh-23092024-indoor-security-camera-grousale-original-imahhuthw3mgkexf.jpeg?q=70&crop=false'},
+    {id:3,title:'Blender Pro',price:3999,img:'https://rukminim2.flixcart.com/image/832/832/xif0q/home-security-camera/t/s/k/1-big-ptz-dual-lens-ss1-indoor-outdoor-security-camera-avoihs-original-imah2qcyz9regwww.jpeg?q=70&crop=false'},
+    {id:4,title:'Maizic Smarthome 5+5MP Wifi FHD Mini ',price:7999,img:'https://rukminim2.flixcart.com/image/832/832/xif0q/home-security-camera/l/y/a/1-msh-130092024s-indoor-security-camera-maizic-smarthome-original-imah8agmfzfujqyh.jpeg?q=70&crop=false'},
+    {id:5,title:'ApnaCam Full HD 1080P PTZ Wifi IP Camera',price:4999,img:'https://rukminim2.flixcart.com/image/832/832/xif0q/home-security-camera/p/m/k/1-ac-wifi-ptz-005-indoor-outdoor-security-camera-apnacam-original-imahhasdfygu9uhe.jpeg?q=70&crop=false'},
+    {id:6,title:'ApnaCam 5+5MP WiFi FHD Mini Dual Lens/Screen 2in1 ',price:2499,img:'https://rukminim2.flixcart.com/image/832/832/xif0q/home-security-camera/1/d/2/1-2510250-indoor-outdoor-security-camera-maizic-smarthome-original-imahh7eatc8gdyyp.jpeg?q=70&crop=false'},
+    {id:7,title:'favone ull HD Wi-fi Wireless IP CCTV Light Vision',price:899,img:'https://rukminim2.flixcart.com/image/832/832/xif0q/home-security-camera/v/t/y/2-360-degree-view-v380-pro-home-and-office-ultra-hd-wireless-ip-original-imahe3hadw3gxfcg.jpeg?q=70&crop=false'},
+    {id:8,title:'SNARIOVSN Full HD 1080P PTZ Wifi IP Camera',price:1599,img:'https://rukminim2.flixcart.com/image/832/832/xif0q/home-security-camera/e/e/2/1-dat80-indoor-outdoor-security-camera-bzrqx-original-imagp8yhbkhh6wst.jpeg?q=70&crop=false'},
+  ];
+  const ELECT = FEATURED.slice(0,6);
+  const CLOTH = FEATURED.slice(4,10);
+
+  const prodGrid = document.getElementById('prodGrid');
+  const electEl = document.getElementById('electronics');
+  const clothEl = document.getElementById('clothes');
+
+ function renderList(list, container, cols = 4) {
+  container.innerHTML = '';
+
+  for (const p of list) {
+    const card = document.createElement('div');
+    card.className = 'bg-white p-3 rounded-lg product-card shadow hover:shadow-md transition';
+
+    card.innerHTML = `
+      <div class="w-full h-48 md:h-64 overflow-hidden rounded-lg">
+        <img src="${p.img}" alt="${p.title}" 
+          class="w-600 h-25 md:h-64  object-cove object-center"  onclick="window.location.href='op.html'"/>
+      </div>
+
+      <div class="mt-3">
+        <div class="font-semibold text-sm">${p.title}</div>
+        <div class="text-sm text-gray-500 mt-1">₹${p.price}</div>
+
+        <div class="mt-2 flex gap-2">
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  }
+}
+
+
+  // initial render
+  renderList(FEATURED, prodGrid);
+  renderList(ELECT, electEl);
+  renderList(CLOTH, clothEl);
+
+  // CART
+  let CART = JSON.parse(localStorage.getItem('cart')||'{}');
+  function saveCart(){ localStorage.setItem('cart', JSON.stringify(CART)); updateCartUI(); }
+  function addToCart(id){ CART[id] = (CART[id]||0)+1; saveCart(); showToast('Added to cart'); }
+  function removeFromCart(id){ delete CART[id]; saveCart(); }
+  function inc(id){ CART[id] = (CART[id]||0)+1; saveCart(); }
+  function dec(id){ if(CART[id]>1) CART[id]--; else delete CART[id]; saveCart(); }
+
+  const cartList = document.getElementById('cartList');
+  const cartCount = document.getElementById('cartCount');
+  const cartTotal = document.getElementById('cartTotal');
+
+  function updateCartUI(){
+    cartList.innerHTML=''; let total=0, count=0;
+    for(const id in CART){
+      const pid = Number(id);
+      const product = FEATURED.concat(ELECT).find(p=>p.id===pid) || {title:'Item', price:0};
+      const qty = CART[id];
+      count += qty; total += product.price*qty;
+      const el = document.createElement('div'); el.className='flex items-center justify-between';
+      el.innerHTML = `<div><div class=\"font-semibold\">${product.title}</div><div class=\"text-xs text-gray-500\">₹${product.price} x ${qty}</div></div><div class=\"flex gap-2\"><button onclick=\"dec(${id})\">-</button><div>${qty}</div><button onclick=\"inc(${id})\">+</button><button onclick=\"removeFromCart(${id})\">Remove</button></div>`;
+      cartList.appendChild(el);
+    }
+    cartCount.textContent = count; cartTotal.textContent = '₹'+total;
+  }
+
+  function openCart(){ document.getElementById('cartDrawer').classList.remove('hidden'); updateCartUI(); }
+  function closeCart(){ document.getElementById('cartDrawer').classList.add('hidden'); }
+  document.getElementById('cartTop').addEventListener('click', openCart);
+
+  function checkout(){ alert('Integrate checkout here'); }
+  function quickView(id){ const p = FEATURED.concat(ELECT).find(x=>x.id===id) || {title:'Product'}; alert(p.title); }
+
+  function showToast(msg){ const t=document.createElement('div'); t.className='fixed left-1/2 -translate-x-1/2 bottom-8 bg-black text-white px-4 py-2 rounded'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),1600); }
+
+  // search
+  document.getElementById('searchTopBtn').addEventListener('click', ()=>{
+    const q = document.getElementById('topSearch').value.toLowerCase();
+    const filtered = FEATURED.filter(p=>p.title.toLowerCase().includes(q));
+    renderList(filtered, prodGrid);
+  });
+
+</script>
+</body>
+</html>
